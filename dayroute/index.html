@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <title>DayRoute - Daily Journey and Activity Planner</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+    <link rel="stylesheet" href="css/style.css?v=6">
+</head>
+<body>
+    <div class="app">
+        <aside class="sidebar">
+            <a class="brand" href="#home"><span class="brand-mark">D</span>DayRoute</a>
+            <nav class="menu">
+                <a href="#home" data-page="home"><span class="icon">⌂</span><span>Home</span></a>
+                <a href="#calendar" data-page="calendar"><span class="icon">▦</span><span>Calendar</span></a>
+                <a href="#journeys" data-page="journeys"><span class="icon">⌖</span><span>Plan a journey</span></a>
+                <a href="#settings" data-page="settings"><span class="icon">⚙</span><span>Settings</span></a>
+            </nav>
+            <div class="profile" id="profileName"></div>
+        </aside>
+
+        <main class="main">
+            <header class="topbar">
+                <p id="todayLabel"></p>
+                <button class="button button-primary" id="quickAddButton">+ Add appointment</button>
+            </header>
+            <section id="agendaNotice" class="agenda-notice" aria-live="polite"></section>
+            <section id="pageContent"></section>
+        </main>
+    </div>
+
+    <dialog id="appointmentDialog" class="dialog">
+        <form id="appointmentForm">
+            <div class="dialog-heading">
+                <h2 id="appointmentDialogTitle">Add appointment</h2>
+                <button type="button" class="close-button" data-close-dialog aria-label="Close">×</button>
+            </div>
+            <input type="hidden" id="appointmentId">
+
+            <label for="appointmentTitle">What is the appointment?</label>
+            <input id="appointmentTitle" type="text" maxlength="80" placeholder="e.g. Software Engineering lecture" required>
+
+            <div class="form-row">
+                <div>
+                    <label for="appointmentDate">Date</label>
+                    <input id="appointmentDate" type="date" required>
+                </div>
+                <div>
+                    <label for="appointmentCategory">Category</label>
+                    <select id="appointmentCategory">
+                        <option>Study</option>
+                        <option>Work</option>
+                        <option>Personal</option>
+                        <option>Health</option>
+                        <option>Other</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div>
+                    <label for="appointmentStart">Start time</label>
+                    <input id="appointmentStart" type="time" required>
+                </div>
+                <div>
+                    <label for="appointmentEnd">End time</label>
+                    <input id="appointmentEnd" type="time" required>
+                </div>
+            </div>
+
+            <label>Repeat every week <span class="optional">(optional, for fixed routines like gym or school)</span></label>
+            <div id="appointmentRepeatBox"></div>
+
+            <label for="appointmentLocation">Location <span class="optional">(optional)</span></label>
+            <div class="location-input-row">
+                <input id="appointmentLocation" type="text" maxlength="150" placeholder="Enter a place or choose it on the map">
+                <button type="button" class="button" id="pickAppointmentLocation">Pick on map</button>
+            </div>
+            <input type="hidden" id="appointmentLocationLat">
+            <input type="hidden" id="appointmentLocationLon">
+            <p class="field-help">After saving, choose “Plan travel” on this appointment to calculate the route and suggested departure time.</p>
+
+            <label for="appointmentNotes">Notes <span class="optional">(optional)</span></label>
+            <textarea id="appointmentNotes" rows="3" maxlength="300" placeholder="Any extra details..."></textarea>
+
+            <p class="form-error" id="appointmentError"></p>
+            <div class="dialog-actions">
+                <button type="button" class="button button-danger delete-left" id="appointmentDelete">Delete</button>
+                <button type="button" class="button" data-close-dialog>Cancel</button>
+                <button type="submit" class="button button-primary">Save</button>
+            </div>
+        </form>
+    </dialog>
+
+    <dialog id="locationPickerDialog" class="dialog location-picker-dialog">
+        <div class="dialog-heading">
+            <h2>Choose appointment location</h2>
+            <button type="button" class="close-button" id="closeLocationPicker" aria-label="Close">×</button>
+        </div>
+        <p class="picker-help">Search for a place, or click anywhere on the map to drop a pin. You can drag the pin to adjust it.</p>
+        <form id="locationSearchForm" class="location-search-row">
+            <input id="locationSearchInput" type="search" placeholder="Search a place, e.g. Patan Durbar Square" autocomplete="off">
+            <button type="submit" class="button button-primary">Search</button>
+        </form>
+        <div id="appointmentLocationMap" aria-label="Choose a location on the map"></div>
+        <p id="locationPickerStatus" class="picker-status" aria-live="polite">Search for a place or click the map to choose a location.</p>
+        <div class="dialog-actions">
+            <button type="button" class="button" id="cancelLocationPicker">Cancel</button>
+            <button type="button" class="button button-primary" id="useAppointmentLocation" disabled>Use this location</button>
+        </div>
+    </dialog>
+
+    <div class="toast" id="toast"></div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="js/calendar.js?v=6"></script>
+    <script src="js/appointments.js?v=6"></script>
+    <script src="js/journey.js?v=6"></script>
+    <script src="js/settings.js?v=6"></script>
+    <script src="js/app.js?v=6"></script>
+</body>
+</html>
